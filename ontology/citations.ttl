@@ -1,0 +1,75 @@
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that imports the citation vocabulary.
+# The reasoned spine and the domain module do not.
+# The three citation properties are not redeclared.
+# This module does not import XML, Namespaces, or XPath.
+# modeledBy is not an import.
+
+<https://hiltonroscoe.com/ns/gufo/c14n#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/c14n#> ;
+    dc:title "gUFO canonicalization citation records"@en ;
+    rdfs:comment """
+        Citation records for publications these recommendations name when
+        another ontology models a different edition, and for editions this
+        ontology does not axiomatize. XPath 1.0 is not in this file: both
+        recommendations cite 16 November 1999, and that is the modeled
+        edition, so the data-model module is imported instead.
+    """@en .
+
+c14n:citedXmlFourth a markup:ReferencedPublication ;
+    cit:citedEdition "XML 1.0 (Fourth Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:label "XML 1.0 Fourth Edition"@en ;
+    rdfs:comment "Canonical XML 1.1 cites the Fourth Edition of 16 August 2006 at the undated latest-version URI. gUFO-XML models the Fifth Edition. The pointer is not an import and not a subclass."@en .
+
+c14n:citedXmlSecond a markup:ReferencedPublication ;
+    cit:citedEdition "XML 1.0 (Second Edition), October 2000" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:label "XML 1.0 Second Edition"@en ;
+    rdfs:comment "Exclusive XML Canonicalization cites the Second Edition of October 2000. The same ontology document models the Fifth Edition. The pointer is not an import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#>
+    cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" ;
+    rdfs:label "gUFO-XML"@en ;
+    rdfs:comment "The ontology document that models XML 1.0 Fifth Edition, 26 November 2008. Cited, not imported."@en .
+
+c14n:citedNamespacesSecond a markup:ReferencedPublication ;
+    cit:citedEdition "Namespaces in XML 1.0 (Second Edition)" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:label "Namespaces in XML 1.0 Second Edition"@en ;
+    rdfs:comment "Canonical XML 1.1 cites Namespaces in XML 1.0 (Second Edition) at the undated latest-version URI. That URI is not the Third Edition. gUFO-XMLNS models the Third Edition. No expanded-name class is subclassed."@en .
+
+c14n:citedNamespaces1999 a markup:ReferencedPublication ;
+    cit:citedEdition "Namespaces in XML, January 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:label "Namespaces in XML, January 1999"@en ;
+    rdfs:comment "Exclusive XML Canonicalization cites Namespaces in XML, 14 January 1999. The same ontology document models the Third Edition of 8 December 2009."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#>
+    cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" ;
+    rdfs:label "gUFO-XMLNS"@en ;
+    rdfs:comment "The ontology document that models Namespaces in XML 1.0 Third Edition, 8 December 2009. Cited, not imported."@en .
+
+c14n:canonicalXml10 a markup:ReferencedPublication ;
+    rdfs:label "Canonical XML Version 1.0"@en ;
+    rdfs:comment "W3C Recommendation 15 March 2001. Exclusive XML Canonicalization is that method with exceptions. Canonical XML 1.1 cites it as the revised base. This ontology does not axiomatize the 15 March 2001 method. The tracked inclusive method is the 2 May 2008 event. The 15 March 2001 HTML is not pinned, because its section ids collide with the 1.1 text."@en .
+
+c14n:canonicalXml20 a markup:ReferencedPublication ;
+    rdfs:label "Canonical XML Version 2.0"@en ;
+    rdfs:comment "W3C Candidate Recommendation 24 January 2012. Recorded. This ontology asserts no class and no axiom from that draft, and it does not pin the draft HTML."@en .
+
+c14n:citedXmlId a markup:ReferencedPublication ;
+    rdfs:label "xml:id 1.0"@en ;
+    rdfs:comment "xml:id Version 1.0, W3C Recommendation 9 September 2005, cited by Canonical XML 1.1. The inclusive method does not inherit xml:id. Not imported."@en .
+
+c14n:citedXmlBase a markup:ReferencedPublication ;
+    rdfs:label "XML Base, 27 June 2001"@en ;
+    rdfs:comment "XML Base of 27 June 2001, cited by Canonical XML 1.1. Not the Second Edition. The xml:base join is a recorded procedure. Not imported."@en .

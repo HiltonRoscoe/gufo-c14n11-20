@@ -1,0 +1,62 @@
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Canonical XML 1.1 and Exclusive XML Canonicalization 1.0 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this file. Domain classes are in
+        ontology/canonicalization.ttl. Decisions below are fixed before those axioms.
+
+        Canonical XML 1.1, W3C Recommendation 2 May 2008, is the inclusive event.
+        Exclusive XML Canonicalization 1.0, W3C Recommendation 18 July 2002, is
+        the exclusive event. Both are events. Canonical XML 1.0, 15 March 2001,
+        is cited and not axiomatized. Its HTML is not pinned: its section ids
+        collide with the 1.1 text, and the provision table has no file qualifier.
+        Canonical XML 2.0, Candidate Recommendation 24 January 2012, is recorded
+        in ontology/citations.ttl. No class is taken from that draft.
+
+        Queue edges are board dependencies. They are imports only where the
+        cited edition is the modeled edition and the owner axioms hold.
+
+        XML 1.0. The 2 May 2008 text cites the Fourth Edition, 16 August 2006.
+        The 18 July 2002 text cites the Second Edition, October 2000.
+        gUFO-XML models the Fifth Edition, 26 November 2008.
+        The octet sequence is not a subclass of xml1:Document. A document is a
+        functional complex with exactly one document element and exactly one
+        document type. A canonical octet sequence is UTF-8 bytes, omits the XML
+        declaration and the document type, and a subset need not be one document
+        element. Alignment is markup:alignsWith in ontology/alignment.ttl.
+        That module does not import the XML ontology.
+
+        Namespaces. The 2 May 2008 text cites Namespaces in XML 1.0 (Second Edition).
+        The 18 July 2002 text cites Namespaces in XML, January 1999.
+        gUFO-XMLNS models the Third Edition, 8 December 2009.
+        Citation only. No subclass of an expanded name.
+
+        XPath 1.0. Both recommendations cite 16 November 1999, the modeled edition.
+        ontology/canonicalization.ttl imports the data-model module.
+        The input is an unordered node-set, so that class holds.
+        The seven node kinds hold of the input tree.
+        The expression that builds a node-set from an octet stream holds.
+        The expression, location, and function modules are not imported.
+        The octet sequence is not a node-set and not a string of UCS characters.
+        An apex or an orphan is a role of an element node, not a new parent axiom.
+
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        c14n:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+c14n:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

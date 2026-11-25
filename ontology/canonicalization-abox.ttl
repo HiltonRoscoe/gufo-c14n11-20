@@ -1,0 +1,52 @@
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#canonicalization-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> ;
+    rdfs:label "canonicalization examples"@en ;
+    rdfs:comment "Examples for the competency questions. One inclusive event and one exclusive event. They are not the same event."@en .
+
+c14n:exampleNodeSet a xpath:NodeSet ;
+    rdfs:label "example node-set"@en ;
+    xpath:hasMember c14n:exampleApex .
+
+c14n:exampleApex a c14n:ApexNode ;
+    rdfs:label "example apex"@en .
+
+c14n:exampleOctets a c14n:CanonicalOctetSequence ;
+    rdfs:label "example canonical octets"@en .
+
+c14n:exampleExpression a xpath:Expression ;
+    rdfs:label "example default expression"@en .
+
+c14n:exampleInclusive a c14n:InclusiveCanonicalization ;
+    rdfs:label "example inclusive canonicalization"@en ;
+    c14n:hasInputNodeSet c14n:exampleNodeSet ;
+    c14n:emits c14n:exampleOctets ;
+    c14n:rendersComments false ;
+    c14n:hasDefaultExpression c14n:exampleExpression .
+
+c14n:exampleExclusive a c14n:ExclusiveCanonicalization ;
+    rdfs:label "example exclusive canonicalization"@en ;
+    c14n:hasInputNodeSet c14n:exampleNodeSet ;
+    c14n:rendersComments false ;
+    c14n:inclusivePrefix "dsig" .
+
+c14n:canonicalXml11Rules a c14n:CanonicalXmlLanguage ;
+    rdfs:label "Canonical XML 1.1 rules"@en .
+
+c14n:exclusiveCanonicalXmlRules a c14n:ExclusiveCanonicalXmlLanguage ;
+    rdfs:label "Exclusive XML Canonicalization rules"@en .
+
+c14n:canonicalXml11 a markup:Recommendation , markup:HostSpecification ;
+    rdfs:label "Canonical XML Version 1.1"@en ;
+    rdfs:comment "W3C Recommendation 2 May 2008. The tracked inclusive method."@en ;
+    markup:defines c14n:canonicalXml11Rules .
+
+c14n:exclusiveCanonicalXml a markup:Recommendation , markup:HostSpecification ;
+    rdfs:label "Exclusive XML Canonicalization Version 1.0"@en ;
+    rdfs:comment "W3C Recommendation 18 July 2002. The tracked exclusive method."@en ;
+    markup:defines c14n:exclusiveCanonicalXmlRules .

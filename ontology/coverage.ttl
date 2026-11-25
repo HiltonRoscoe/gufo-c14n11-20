@@ -1,0 +1,244 @@
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#coverage> a owl:Ontology ;
+    dc:title "gUFO-Canonical XML 1.1 and Exclusive XML Canonicalization 1.0 clause coverage"@en ;
+    rdfs:comment "One recorded entry per manifest leaf. The classes named in a rationale live in ontology/canonicalization.ttl. The foundational gate loads only the spine, so these leaves are recorded rather than encoded. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+c14n:Coverage-01-w3c-recommendation-2-may-2008 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-2-may-2008" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading identifies the 2 May 2008 Recommendation. The method is c14n:InclusiveCanonicalization. This front matter states no further class." ;
+    rdfs:label "w3c-recommendation-2-may-2008 coverage" .
+
+c14n:Coverage-02-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The abstracts name the two methods. c14n:InclusiveCanonicalization is the 2 May 2008 method and c14n:ExclusiveCanonicalization is the 18 July 2002 method. Both are events under c14n:Canonicalization. The abstracts add no processing rule." ;
+    rdfs:label "abstract coverage" .
+
+c14n:Coverage-03-status-of-this-document a cov:ClauseCoverage ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The status sections name the Recommendation dates and the patent policy. They do not state a canonicalization class." ;
+    rdfs:label "status-of-this-document coverage" .
+
+c14n:Coverage-04-table-of-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "table-of-contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The tables of contents are navigation. They state no class." ;
+    rdfs:label "table-of-contents coverage" .
+
+c14n:Coverage-05-s-1-1-terminology a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-terminology" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Both recommendations use this section only to adopt the RFC 2119 meanings of the keywords. The sentence does not distinguish c14n:Canonicalization, c14n:OctetSequence, or xpath:NodeSet." ;
+    rdfs:label "1-1-terminology coverage" .
+
+c14n:Coverage-06-s-1-2-applications a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-applications" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section lists signature and encryption applications. Those specifications are citations. This module does not implement a signature class." ;
+    rdfs:label "1-2-applications coverage" .
+
+c14n:Coverage-07-s-1-3-limitations a cov:ClauseCoverage ;
+    cov:clauseNumber "1-3-limitations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The limitations describe application context and the omission of ancestor context in the exclusive method. That omission is c14n:ExclusiveCanonicalization, which does not copy ancestor xml:lang or xml:space. The application narrative is not a second event." ;
+    rdfs:label "1-3-limitations coverage" .
+
+c14n:Coverage-08-s-2-1-data-model a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-data-model" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "c14n:Canonicalization is the event, c14n:OctetSequence is the octet stream, and the node-set is xpath:NodeSet. Line-feed normalization, attribute-value normalization, CDATA replacement, entity expansion, UTF-8 and UTF-16 transcoding, and Unicode Normalization Form C are character-level procedures. OWL 2 DL does not state those procedures. Normalization Form C needs the Unicode character database, and ISO/IEC 10646 has no local text." ;
+    rdfs:label "2-1-data-model coverage" .
+
+c14n:Coverage-09-DefaultExpression a cov:ClauseCoverage ;
+    cov:clauseNumber "DefaultExpression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 2.2 orders nodes for serialization. Document order is a property of nodes in the imported XPath tree, not membership in xpath:NodeSet, which is unordered and disjoint with xpath:OrderedSequence. The lexicographic comparison of namespace URIs and local names is a character procedure." ;
+    rdfs:label "DefaultExpression coverage" .
+
+c14n:Coverage-10-s-2-3-processing-model a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-processing-model" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The processing model writes brackets, escapes, and namespace declarations as a character procedure, which OWL 2 DL does not state. The class-level rule is c14n:RetainedNamespacePrefix: the prefix written in an output QName is the prefix from the input." ;
+    rdfs:label "2-3-processing-model coverage" .
+
+c14n:Coverage-11-s-2-4-document-subsets a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-document-subsets" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ancestor walk that copies xml:lang and xml:space, the omission of xml:id, and the xml:base join are a tree traversal and a URI-reference combination. OWL 2 DL does not state that traversal. c14n:InclusiveCanonicalization is the 2 May 2008 event that performs the copy. c14n:ExclusiveCanonicalization does not copy those ancestor attributes. c14n:ApexNode and c14n:OrphanNode are roles of xpath:ElementNode in the subset." ;
+    rdfs:label "2-4-document-subsets coverage" .
+
+c14n:Coverage-12-s-3-1-pis-comments-and-outside-of-document-eleme a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-pis-comments-and-outside-of-document-element" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Comments and processing instructions outside the document element are written, or omitted, by the character procedure. c14n:rendersComments records the boolean parameter. The byte layout is not an OWL axiom." ;
+    rdfs:label "3-1-pis-comments-and-outside-of-document-element coverage" .
+
+c14n:Coverage-13-s-3-2-whitespace-in-document-content a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-whitespace-in-document-content" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Whitespace in element content is preserved by the character procedure. OWL 2 DL does not state that procedure. The result is still c14n:CanonicalOctetSequence." ;
+    rdfs:label "3-2-whitespace-in-document-content coverage" .
+
+c14n:Coverage-14-s-3-3-start-and-end-tags a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-start-and-end-tags" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Start tags and end tags are written by the character procedure, including empty-element expansion. OWL 2 DL does not state that procedure." ;
+    rdfs:label "3-3-start-and-end-tags coverage" .
+
+c14n:Coverage-15-elem4 a cov:ClauseCoverage ;
+    cov:clauseNumber "elem4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.4 replaces character and entity references inside text with their UTF-8 encoding. That replacement is a character procedure. The section id is the HTML id on the example, not a second class." ;
+    rdfs:label "elem4 coverage" .
+
+c14n:Coverage-16-apos-x20-13-xa-9-apos a cov:ClauseCoverage ;
+    cov:clauseNumber " &apos;   &#x20;&#13;&#xa;&#9;   &apos; " ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.5 escapes ampersand, less-than, greater-than, and carriage return in attribute values. The escapes are a character procedure. The section id is the HTML id of the example, including its spaces." ;
+    rdfs:label "leaf 16 coverage" .
+
+c14n:Coverage-17-s-3-6-utf-8-encoding a cov:ClauseCoverage ;
+    cov:clauseNumber "3-6-utf-8-encoding" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The output encoding is UTF-8. c14n:CanonicalOctetSequence is that octet sequence. The transcoding steps are a character procedure, and the cited UTF-8 definition is RFC 2279, not a second class." ;
+    rdfs:label "3-6-utf-8-encoding coverage" .
+
+c14n:Coverage-18-s-3-7-document-subsets a cov:ClauseCoverage ;
+    cov:clauseNumber "3-7-document-subsets" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.7 shows a subset serialization. The subset roles are c14n:ApexNode and c14n:OrphanNode. The example octets illustrate the character procedure." ;
+    rdfs:label "3-7-document-subsets coverage" .
+
+c14n:Coverage-19-s-4-1-no-xml-declaration a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-no-xml-declaration" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "c14n:CanonicalOctetSequence omits the XML declaration and the document type. That omission is why the result is not an xml1:Document, which has exactly one document element and exactly one document type. The discussion of later XML versions adds no second method." ;
+    rdfs:label "4-1-no-xml-declaration coverage" .
+
+c14n:Coverage-20-s-4-2-no-character-model-normalization a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-no-character-model-normalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The 2 May 2008 method does not perform character-model normalization. Normalization Form C in the input stage is the character procedure recorded for the data model. This resolution does not add a normalizer class." ;
+    rdfs:label "4-2-no-character-model-normalization coverage" .
+
+c14n:Coverage-21-s-4-3-handling-of-whitespace-outside-document-el a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-handling-of-whitespace-outside-document-element" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Whitespace outside the document element is omitted by the character procedure. It does not become an XPath text node. The resolution adds no class beyond c14n:CanonicalOctetSequence." ;
+    rdfs:label "4-3-handling-of-whitespace-outside-document-element coverage" .
+
+c14n:Coverage-22-s-4-4-no-namespace-prefix-rewriting a cov:ClauseCoverage ;
+    cov:clauseNumber "4-4-no-namespace-prefix-rewriting" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Prefixes are not rewritten. That rule is c14n:RetainedNamespacePrefix. The resolution explains the choice and adds no second prefix class." ;
+    rdfs:label "4-4-no-namespace-prefix-rewriting coverage" .
+
+c14n:Coverage-23-s-4-5-order-of-namespace-declarations-and-attrib a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-order-of-namespace-declarations-and-attributes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Namespace declarations and attributes are sorted by a lexicographic comparison of namespace URIs and local names. OWL 2 DL does not state that sort. The nodes remain the imported XPath node kinds." ;
+    rdfs:label "4-5-order-of-namespace-declarations-and-attributes coverage" .
+
+c14n:Coverage-24-s-4-6-superfluous-namespace-declarations a cov:ClauseCoverage ;
+    cov:clauseNumber "4-6-superfluous-namespace-declarations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The 2 May 2008 method omits a namespace declaration that is already in scope from a rendered ancestor. That omission is a tree walk. OWL 2 DL does not state the walk. The namespace node remains xpath:NamespaceNode." ;
+    rdfs:label "4-6-superfluous-namespace-declarations coverage" .
+
+c14n:Coverage-25-s-4-7-propagation-of-default-namespace-declarati a cov:ClauseCoverage ;
+    cov:clauseNumber "4-7-propagation-of-default-namespace-declaration-in-document-subsets" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "When a subset omits the parent, the 2 May 2008 method may emit the default namespace declaration that was in scope. That emission is a tree walk on c14n:InclusiveCanonicalization. c14n:ExclusiveCanonicalization does not use this propagation. OWL 2 DL does not state the walk." ;
+    rdfs:label "leaf 25 coverage" .
+
+c14n:Coverage-26-s-4-8-sorting-attributes-by-namespace-uri a cov:ClauseCoverage ;
+    cov:clauseNumber "4-8-sorting-attributes-by-namespace-uri" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Attributes are sorted by namespace URI. The sort is a lexicographic procedure. The attribute remains xpath:AttributeNode." ;
+    rdfs:label "4-8-sorting-attributes-by-namespace-uri coverage" .
+
+c14n:Coverage-27-s-5-references a cov:ClauseCoverage ;
+    cov:clauseNumber "5-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bibliography is a set of citation records in ontology/citations.ttl. Canonical XML 1.0 of 15 March 2001 is cited and not axiomatized. Canonical XML 2.0 is not in this bibliography. It is the Candidate Recommendation of 24 January 2012 and is recorded there with no class." ;
+    rdfs:label "5-references coverage" .
+
+c14n:Coverage-28-XPath a cov:ClauseCoverage ;
+    cov:clauseNumber "XPath" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix is an example table of the modified remove-dot-segments procedure for xml:base. The URI join is not an OWL axiom. RFC 3986 is cited and not imported." ;
+    rdfs:label "XPath coverage" .
+
+c14n:Coverage-29-w3c-recommendation-18-july-2002 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-18-july-2002" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading identifies the 18 July 2002 Recommendation. The method is c14n:ExclusiveCanonicalization." ;
+    rdfs:label "w3c-recommendation-18-july-2002 coverage" .
+
+c14n:Coverage-30-def-exclusive-XML-canonicalization a cov:ClauseCoverage ;
+    cov:clauseNumber "def-exclusive-XML-canonicalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The definition is c14n:ExclusiveCanonicalization: the 18 July 2002 event, the same serialization as Canonical XML 1.0 except for the ancestor-context exceptions. Canonical XML 1.0 is cited and is not a superclass." ;
+    rdfs:label "def-exclusive-XML-canonicalization coverage" .
+
+c14n:Coverage-31-s-2-1-a-simple-example a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-a-simple-example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is an example of re-enveloping. The example octets illustrate c14n:ExclusiveCanonicalization. The byte trace is not an OWL axiom." ;
+    rdfs:label "2-1-a-simple-example coverage" .
+
+c14n:Coverage-32-s-2-2-general-problems-with-re-enveloping a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-general-problems-with-re-enveloping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section explains why ancestor xml:lang and xml:space must not be copied. That exception is the definition of c14n:ExclusiveCanonicalization. The narrative adds no second event." ;
+    rdfs:label "2-2-general-problems-with-re-enveloping coverage" .
+
+c14n:Coverage-33-s-3-1-constrained-implementation-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-constrained-implementation-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is non-normative implementation advice. It states no class beyond c14n:ExclusiveCanonicalization." ;
+    rdfs:label "3-1-constrained-implementation-non-normative coverage" .
+
+c14n:Coverage-34-s-4-use-in-xml-security a cov:ClauseCoverage ;
+    cov:clauseNumber "4-use-in-xml-security" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The uppercase token occurs inside the schema example for the InclusiveNamespaces parameter. That parameter is c14n:inclusivePrefix on c14n:ExclusiveCanonicalization. The schema document and the signature transform identifiers are citations, not an OWL axiom of a signature." ;
+    rdfs:label "4-use-in-xml-security coverage" .
+
+c14n:Coverage-35-s-5-1-target-context a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-target-context" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The target context is the ancestor environment a signature node-set does not carry. c14n:ExclusiveCanonicalization omits that context except for prefixes listed by c14n:inclusivePrefix. The prose adds no second event." ;
+    rdfs:label "5-1-target-context coverage" .
+
+c14n:Coverage-36-s-5-2-esoteric-node-sets a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-esoteric-node-sets" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section cautions about node-sets that are not well-formed documents. The input remains xpath:NodeSet. c14n:CanonicalOctetSequence is not a subclass of xml1:Document, because a subset need not be one document element and the output omits the document type." ;
+    rdfs:label "5-2-esoteric-node-sets coverage" .
+
+c14n:Coverage-37-s-6-references a cov:ClauseCoverage ;
+    cov:clauseNumber "6-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bibliography cites Canonical XML of March 2001, XML 1.0 Second Edition of October 2000, Namespaces in XML of January 1999, and XPath 1.0 of 16 November 1999. The first three are citation records. XPath 1.0 is the imported subset, because the cited edition and the modeled edition are the same date. Canonical XML 2.0 is not in this bibliography." ;
+    rdfs:label "6-references coverage" .
+
+c14n:Coverage-38-ref-XPath a cov:ClauseCoverage ;
+    cov:clauseNumber "ref-XPath" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The acknowledgements name the XPath recommendation. They state no class. The XPath import is the data-model module, not this section." ;
+    rdfs:label "ref-XPath coverage" .
+
+c14n:Coverage-39-s-3-specification-of-exclusive-xml-canonicalizat a cov:ClauseCoverage ;
+    cov:clauseNumber "3-specification-of-exclusive-xml-canonicalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The normative opening states the visibly utilized rendering and the omission of the ancestor xml:* copy. Those are a tree walk. The event is c14n:ExclusiveCanonicalization. c14n:ApexNode and c14n:OrphanNode are roles of xpath:ElementNode. The base serialization is Canonical XML of 15 March 2001, which is cited and not axiomatized." ;
+    rdfs:label "3-specification-of-exclusive-xml-canonicalization coverage" .
+

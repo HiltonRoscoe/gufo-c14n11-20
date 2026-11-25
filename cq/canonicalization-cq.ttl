@@ -1,0 +1,80 @@
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#canonicalization-cq> a owl:Ontology ;
+    rdfs:comment "Competency questions for the canonicalization module. A negative is an inconsistency probe or an asserted disjointness. An expected count of 0 is not used on an entailment."@en .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-methods-disjoint> a cq:Question ;
+    cq:id "methods-disjoint" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left c14n:InclusiveCanonicalization ;
+    cq:right c14n:ExclusiveCanonicalization .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-octets-not-nodeset> a cq:Question ;
+    cq:id "octets-not-nodeset" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left c14n:CanonicalOctetSequence ;
+    cq:right xpath:NodeSet .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-octets-not-string> a cq:Question ;
+    cq:id "octets-not-string" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left c14n:CanonicalOctetSequence ;
+    cq:right xpath:StringValue .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-not-both-methods> a cq:Question ;
+    cq:id "not-both-methods" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+        c14n:bothMethods a c14n:InclusiveCanonicalization , c14n:ExclusiveCanonicalization .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-inclusive-emits> a cq:Question ;
+    cq:id "inclusive-emits" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        ASK {
+          c14n:exampleInclusive a c14n:InclusiveCanonicalization ;
+            c14n:hasInputNodeSet c14n:exampleNodeSet ;
+            c14n:emits c14n:exampleOctets .
+          c14n:exampleNodeSet a xpath:NodeSet .
+          c14n:exampleOctets a c14n:CanonicalOctetSequence .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-apex-element> a cq:Question ;
+    cq:id "apex-is-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        ASK { c14n:exampleApex a xpath:ElementNode }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-octets-align> a cq:Question ;
+    cq:id "octets-align-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK { c14n:CanonicalOctetSequence markup:alignsWith xml1:Document }
+        """ .

@@ -1,0 +1,23 @@
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. Does not import the XML ontology and does not declare
+# markup:alignsWith. The editions differ, so the document class is not a
+# superclass and its axioms are not copied.
+
+<https://hiltonroscoe.com/ns/gufo/c14n#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> ;
+    dc:title "gUFO canonicalization alignment"@en ;
+    rdfs:comment """
+        The canonical octet sequence aligns with xml1:Document and is not a
+        subclass of it. gUFO-XML models the Fifth Edition, 26 November 2008.
+        Canonical XML 1.1 cites the Fourth Edition, 16 August 2006, and
+        Exclusive cites the Second Edition, October 2000. This module does
+        not import https://hiltonroscoe.com/ns/gufo/xml#.
+    """@en .
+
+c14n:CanonicalOctetSequence markup:alignsWith xml1:Document .
