@@ -1,0 +1,244 @@
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#clauses> a owl:Ontology ;
+    dc:title "gUFO-Canonical XML 1.1 and Exclusive XML Canonicalization 1.0 clause manifest"@en ;
+    rdfs:comment "Leaf clauses of the pinned 2 May 2008 and 18 July 2002 HTML. Section ids are the extractor ids, including ids taken from a preceding HTML id when the heading has none. One shared id across the two files is one clause. The exclusive section 3 opening is a leaf because it states the normative method. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+c14n:Clause-01-w3c-recommendation-2-may-2008 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-2-may-2008" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "w3c-recommendation-2-may-2008" .
+
+c14n:Clause-02-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "abstract" .
+
+c14n:Clause-03-status-of-this-document a cov:Clause ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "status-of-this-document" .
+
+c14n:Clause-04-table-of-contents a cov:Clause ;
+    cov:clauseNumber "table-of-contents" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "table-of-contents" .
+
+c14n:Clause-05-s-1-1-terminology a cov:Clause ;
+    cov:clauseNumber "1-1-terminology" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "1-1-terminology" .
+
+c14n:Clause-06-s-1-2-applications a cov:Clause ;
+    cov:clauseNumber "1-2-applications" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "1-2-applications" .
+
+c14n:Clause-07-s-1-3-limitations a cov:Clause ;
+    cov:clauseNumber "1-3-limitations" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "1-3-limitations" .
+
+c14n:Clause-08-s-2-1-data-model a cov:Clause ;
+    cov:clauseNumber "2-1-data-model" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "2-1-data-model" .
+
+c14n:Clause-09-DefaultExpression a cov:Clause ;
+    cov:clauseNumber "DefaultExpression" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "DefaultExpression" .
+
+c14n:Clause-10-s-2-3-processing-model a cov:Clause ;
+    cov:clauseNumber "2-3-processing-model" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "2-3-processing-model" .
+
+c14n:Clause-11-s-2-4-document-subsets a cov:Clause ;
+    cov:clauseNumber "2-4-document-subsets" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "2-4-document-subsets" .
+
+c14n:Clause-12-s-3-1-pis-comments-and-outside-of-document-eleme a cov:Clause ;
+    cov:clauseNumber "3-1-pis-comments-and-outside-of-document-element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-1-pis-comments-and-outside-of-document-element" .
+
+c14n:Clause-13-s-3-2-whitespace-in-document-content a cov:Clause ;
+    cov:clauseNumber "3-2-whitespace-in-document-content" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-2-whitespace-in-document-content" .
+
+c14n:Clause-14-s-3-3-start-and-end-tags a cov:Clause ;
+    cov:clauseNumber "3-3-start-and-end-tags" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-3-start-and-end-tags" .
+
+c14n:Clause-15-elem4 a cov:Clause ;
+    cov:clauseNumber "elem4" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "elem4" .
+
+c14n:Clause-16-apos-x20-13-xa-9-apos a cov:Clause ;
+    cov:clauseNumber " &apos;   &#x20;&#13;&#xa;&#9;   &apos; " ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "leaf 16" .
+
+c14n:Clause-17-s-3-6-utf-8-encoding a cov:Clause ;
+    cov:clauseNumber "3-6-utf-8-encoding" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-6-utf-8-encoding" .
+
+c14n:Clause-18-s-3-7-document-subsets a cov:Clause ;
+    cov:clauseNumber "3-7-document-subsets" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-7-document-subsets" .
+
+c14n:Clause-19-s-4-1-no-xml-declaration a cov:Clause ;
+    cov:clauseNumber "4-1-no-xml-declaration" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-1-no-xml-declaration" .
+
+c14n:Clause-20-s-4-2-no-character-model-normalization a cov:Clause ;
+    cov:clauseNumber "4-2-no-character-model-normalization" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-2-no-character-model-normalization" .
+
+c14n:Clause-21-s-4-3-handling-of-whitespace-outside-document-el a cov:Clause ;
+    cov:clauseNumber "4-3-handling-of-whitespace-outside-document-element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-3-handling-of-whitespace-outside-document-element" .
+
+c14n:Clause-22-s-4-4-no-namespace-prefix-rewriting a cov:Clause ;
+    cov:clauseNumber "4-4-no-namespace-prefix-rewriting" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-4-no-namespace-prefix-rewriting" .
+
+c14n:Clause-23-s-4-5-order-of-namespace-declarations-and-attrib a cov:Clause ;
+    cov:clauseNumber "4-5-order-of-namespace-declarations-and-attributes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-5-order-of-namespace-declarations-and-attributes" .
+
+c14n:Clause-24-s-4-6-superfluous-namespace-declarations a cov:Clause ;
+    cov:clauseNumber "4-6-superfluous-namespace-declarations" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-6-superfluous-namespace-declarations" .
+
+c14n:Clause-25-s-4-7-propagation-of-default-namespace-declarati a cov:Clause ;
+    cov:clauseNumber "4-7-propagation-of-default-namespace-declaration-in-document-subsets" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "leaf 25" .
+
+c14n:Clause-26-s-4-8-sorting-attributes-by-namespace-uri a cov:Clause ;
+    cov:clauseNumber "4-8-sorting-attributes-by-namespace-uri" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-8-sorting-attributes-by-namespace-uri" .
+
+c14n:Clause-27-s-5-references a cov:Clause ;
+    cov:clauseNumber "5-references" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "5-references" .
+
+c14n:Clause-28-XPath a cov:Clause ;
+    cov:clauseNumber "XPath" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "XPath" .
+
+c14n:Clause-29-w3c-recommendation-18-july-2002 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-18-july-2002" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "w3c-recommendation-18-july-2002" .
+
+c14n:Clause-30-def-exclusive-XML-canonicalization a cov:Clause ;
+    cov:clauseNumber "def-exclusive-XML-canonicalization" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "def-exclusive-XML-canonicalization" .
+
+c14n:Clause-31-s-2-1-a-simple-example a cov:Clause ;
+    cov:clauseNumber "2-1-a-simple-example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "2-1-a-simple-example" .
+
+c14n:Clause-32-s-2-2-general-problems-with-re-enveloping a cov:Clause ;
+    cov:clauseNumber "2-2-general-problems-with-re-enveloping" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "2-2-general-problems-with-re-enveloping" .
+
+c14n:Clause-33-s-3-1-constrained-implementation-non-normative a cov:Clause ;
+    cov:clauseNumber "3-1-constrained-implementation-non-normative" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-1-constrained-implementation-non-normative" .
+
+c14n:Clause-34-s-4-use-in-xml-security a cov:Clause ;
+    cov:clauseNumber "4-use-in-xml-security" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "4-use-in-xml-security" .
+
+c14n:Clause-35-s-5-1-target-context a cov:Clause ;
+    cov:clauseNumber "5-1-target-context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "5-1-target-context" .
+
+c14n:Clause-36-s-5-2-esoteric-node-sets a cov:Clause ;
+    cov:clauseNumber "5-2-esoteric-node-sets" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "5-2-esoteric-node-sets" .
+
+c14n:Clause-37-s-6-references a cov:Clause ;
+    cov:clauseNumber "6-references" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "6-references" .
+
+c14n:Clause-38-ref-XPath a cov:Clause ;
+    cov:clauseNumber "ref-XPath" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "ref-XPath" .
+
+c14n:Clause-39-s-3-specification-of-exclusive-xml-canonicalizat a cov:Clause ;
+    cov:clauseNumber "3-specification-of-exclusive-xml-canonicalization" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    rdfs:label "3-specification-of-exclusive-xml-canonicalization" .
+

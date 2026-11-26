@@ -1,0 +1,36 @@
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#citations-cq> a owl:Ontology ;
+    rdfs:comment "Positive checks that the citation records name the differing editions and record Canonical XML 2.0. The absence of an import is a file check, not an open-world question."@en .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-xml-editions> a cq:Question ;
+    cq:id "xml-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+          c14n:citedXmlFourth cit:citedEdition "XML 1.0 (Fourth Edition), 16 August 2006" ;
+            cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+          c14n:citedXmlSecond cit:citedEdition "XML 1.0 (Second Edition), October 2000" .
+          <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-c14n20-recorded> a cq:Question ;
+    cq:id "c14n20-recorded" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { c14n:canonicalXml20 a markup:ReferencedPublication }
+        """ .
