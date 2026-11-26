@@ -39,13 +39,17 @@
         Citation only. No subclass of an expanded name.
 
         XPath 1.0. Both recommendations cite 16 November 1999, the modeled edition.
-        ontology/canonicalization.ttl imports the data-model module.
-        The input is an unordered node-set, so that class holds.
-        The seven node kinds hold of the input tree.
-        The expression that builds a node-set from an octet stream holds.
-        The expression, location, and function modules are not imported.
-        The octet sequence is not a node-set and not a string of UCS characters.
-        An apex or an orphan is a role of an element node, not a new parent axiom.
+        The unordered node-set is the same idea. The data-model fragment is not
+        imported. Two of its axioms are not shared: the XML 1.1 lexical regime,
+        and the implementation-dependent relative namespace URI. Canonical XML 1.1
+        is not defined for XML 1.1. It requires an operation failure on a relative
+        namespace URI and forbids converting that URI to an absolute URI.
+        The shared fact is markup:alignsWith in ontology/alignment.ttl.
+        The spine, the data-model module, and the expression, location, and
+        function modules are not imported. This ontology does not declare a
+        second node-set, element, or namespace class. An apex, an orphan, and
+        a visibly utilized namespace stay in this namespace. They are not
+        subclasses of the XPath classes.
 
         Publication, formal language, constraint, violation, amends, and alignsWith
         stay in https://hiltonroscoe.com/ns/gufo/markup#.

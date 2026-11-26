@@ -1,5 +1,4 @@
 @prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
-@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -7,11 +6,10 @@
 <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization-abox> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> ;
     rdfs:label "canonicalization examples"@en ;
-    rdfs:comment "Examples for the competency questions. One inclusive event and one exclusive event. They are not the same event."@en .
+    rdfs:comment "Examples for the competency questions. One inclusive event and one exclusive event. They are not the same event. The example node-set is not typed as an XPath class. This ontology does not declare a second node-set class."@en .
 
-c14n:exampleNodeSet a xpath:NodeSet ;
-    rdfs:label "example node-set"@en ;
-    xpath:hasMember c14n:exampleApex .
+c14n:exampleNodeSet
+    rdfs:label "example node-set"@en .
 
 c14n:exampleApex a c14n:ApexNode ;
     rdfs:label "example apex"@en .
@@ -19,7 +17,7 @@ c14n:exampleApex a c14n:ApexNode ;
 c14n:exampleOctets a c14n:CanonicalOctetSequence ;
     rdfs:label "example canonical octets"@en .
 
-c14n:exampleExpression a xpath:Expression ;
+c14n:exampleExpression
     rdfs:label "example default expression"@en .
 
 c14n:exampleInclusive a c14n:InclusiveCanonicalization ;

@@ -1,13 +1,13 @@
 @prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
 @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-# Alignment only. Does not import the XML ontology and does not declare
-# markup:alignsWith. The editions differ, so the document class is not a
-# superclass and its axioms are not copied.
+# Alignment only. Does not import XML or XPath and does not declare
+# markup:alignsWith. The property does not imply subclass.
 
 <https://hiltonroscoe.com/ns/gufo/c14n#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> ;
@@ -18,6 +18,32 @@
         Canonical XML 1.1 cites the Fourth Edition, 16 August 2006, and
         Exclusive cites the Second Edition, October 2000. This module does
         not import https://hiltonroscoe.com/ns/gufo/xml#.
+
+        The unordered node-set is the same idea as the XPath node-set. This
+        ontology does not declare a second node-set class, so that idea has
+        no local subject. The orphan, the apex, and the visibly utilized
+        namespace stay in the canonicalization namespace and align with the
+        XPath element node and the XPath namespace node. They are not
+        subclasses of those classes. This module does not import
+        https://hiltonroscoe.com/ns/gufo/xpath10#,
+        https://hiltonroscoe.com/ns/gufo/xpath10#data-model,
+        https://hiltonroscoe.com/ns/gufo/xpath10#expressions,
+        https://hiltonroscoe.com/ns/gufo/xpath10#location, or
+        https://hiltonroscoe.com/ns/gufo/xpath10#functions.
+
+        Two axioms of the data-model fragment are not shared. The first is
+        the XML 1.1 lexical regime (xpath:regimeXml11, Erratum 2 November 2005).
+        The second is the implementation-dependent relative namespace URI
+        (Erratum 29 September 2000). Canonical XML 1.1 is not defined for XML 1.1.
+        It requires an operation failure on a relative namespace URI and
+        forbids converting that URI to an absolute URI. The shared unordered
+        node-set does not make the import valid.
     """@en .
 
 c14n:CanonicalOctetSequence markup:alignsWith xml1:Document .
+
+c14n:OrphanNode markup:alignsWith xpath:ElementNode .
+
+c14n:ApexNode markup:alignsWith xpath:ElementNode .
+
+c14n:VisiblyUtilizedNamespace markup:alignsWith xpath:NamespaceNode .

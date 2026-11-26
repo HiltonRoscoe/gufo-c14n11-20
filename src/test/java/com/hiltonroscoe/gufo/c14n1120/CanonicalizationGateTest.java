@@ -17,45 +17,64 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Domain module. The spine stays free of domain classes.
- * XPath 1.0 is imported only as the data-model module.
+ * The XPath data-model fragment is not imported.
  */
 class CanonicalizationGateTest {
 
     private static final String NS = "https://hiltonroscoe.com/ns/gufo/c14n#";
     private static final String MARKUP = "https://hiltonroscoe.com/ns/gufo/markup#";
-    private static final String XPATH = "https://hiltonroscoe.com/ns/gufo/xpath10#";
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
 
     @Test
     void canonicalizationPassesTheGate() throws Exception {
         Path domain = ROOT.resolve("ontology/canonicalization.ttl");
         String text = Files.readString(domain, StandardCharsets.UTF_8);
-        assertTrue(text.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#data-model>"));
+        assertTrue(text.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/c14n#> ;"));
+        assertFalse(text.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#"));
         assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/xml#>"));
         assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/xmlns#>"));
-        assertFalse(text.contains("xpath10#expressions"));
-        assertFalse(text.contains("xpath10#location"));
-        assertFalse(text.contains("xpath10#functions"));
+        assertFalse(text.contains("rdfs:subClassOf xpath:"));
+        assertFalse(text.contains("owl:disjointWith xpath:"));
+        assertFalse(text.contains("rdfs:range xpath:"));
         assertFalse(text.contains("rdfs:subClassOf xml1:Document"));
-        assertFalse(text.contains("rdfs:subClassOf xpath:NodeSet"));
-        assertFalse(text.contains("rdfs:subClassOf xpath:StringValue"));
-        assertFalse(text.contains("rdfs:subClassOf xpath:OrderedSequence"));
         assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/citation#>"));
+        assertFalse(text.contains("c14n:NodeSet"));
+        assertFalse(text.contains("c14n:ElementNode"));
+        assertFalse(text.contains("c14n:NamespaceNode"));
+
+        Path alignment = ROOT.resolve("ontology/alignment.ttl");
+        String aligned = Files.readString(alignment, StandardCharsets.UTF_8);
+        assertFalse(aligned.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#"));
+        assertFalse(aligned.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xml#>"));
+        assertTrue(aligned.contains("c14n:OrphanNode markup:alignsWith xpath:ElementNode"));
+        assertTrue(aligned.contains("c14n:ApexNode markup:alignsWith xpath:ElementNode"));
+        assertTrue(aligned.contains("c14n:VisiblyUtilizedNamespace markup:alignsWith xpath:NamespaceNode"));
+        assertTrue(aligned.contains("c14n:CanonicalOctetSequence markup:alignsWith xml1:Document"));
+        assertTrue(aligned.contains("XML 1.1 lexical regime"));
+        assertTrue(aligned.contains("implementation-dependent relative namespace URI"));
+
+        for (String relative : List.of(
+                "ontology/canonicalization.ttl",
+                "ontology/canonicalization-abox.ttl",
+                "ontology/alignment.ttl",
+                "ontology/foundational.ttl",
+                "ontology/citations.ttl")) {
+            String body = Files.readString(ROOT.resolve(relative), StandardCharsets.UTF_8);
+            assertFalse(body.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#"), relative);
+        }
+
+        String questions = Files.readString(ROOT.resolve("cq/canonicalization-cq.ttl"), StandardCharsets.UTF_8);
+        assertFalse(questions.contains("expectedCount 0"));
 
         Path markup = sibling("gufo-markup", "ontology/foundational.ttl");
-        Path xpath = sibling("gufo-xpath1.0", "ontology/foundational.ttl");
-        Path dataModel = sibling("gufo-xpath1.0", "ontology/data-model.ttl");
         assertTrue(Files.isRegularFile(markup), "sibling repository gufo-markup will not clone or is not checked out: " + markup);
-        assertTrue(Files.isRegularFile(xpath), "sibling repository gufo-xpath1.0 will not clone or is not checked out: " + xpath);
-        assertTrue(Files.isRegularFile(dataModel), "sibling repository gufo-xpath1.0 will not clone or is not checked out: " + dataModel);
 
-        // The domain document is loaded first so its XPath import is in the
-        // closure. Axioms copied in later do not load their imports.
+        Path spine = ROOT.resolve("ontology/foundational.ttl");
         var files = List.of(
                 domain,
-                ROOT.resolve("ontology/foundational.ttl"),
+                spine,
                 ROOT.resolve("ontology/canonicalization-abox.ttl"),
-                ROOT.resolve("ontology/alignment.ttl"));
+                alignment);
         var cqs = CqCatalog.read(ROOT.resolve("cq/canonicalization-cq.ttl"));
         var openWorld = cqs.stream().filter(CqSpec::openWorldNegative).map(CqSpec::id).toList();
         assertTrue(openWorld.isEmpty(), "open-world negative does not count: " + openWorld);
@@ -63,8 +82,7 @@ class CanonicalizationGateTest {
         var gate = new Gate(NS, files, List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
                 new SupportOntology(MARKUP, markup),
-                new SupportOntology(XPATH, xpath),
-                new SupportOntology(XPATH + "data-model", dataModel),
+                new SupportOntology(NS, spine),
                 new SupportOntology(NS + "canonicalization", domain)),
                 List.of(Bundled.gufoShapes()), cqs, null);
         var result = gate.run();

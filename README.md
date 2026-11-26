@@ -18,7 +18,7 @@ Pinned copies are `references/REC-xml-c14n11-20080502.html` and `references/REC-
 ./mvnw test
 ```
 
-The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the use-rules audit, the competency catalog, clause coverage, and the reference audit. `cq/foundational-cq.ttl` asks that the spine imports gUFO and markup. `cq/canonicalization-cq.ttl` and `cq/citations-cq.ttl` are the later catalogs. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. Sibling checkouts `../gufo-markup`, `../gufo-xpath1.0`, and `../gufo-citation` supply those imports. XML and Namespaces are not siblings of this build: the cited editions differ from the modeled editions.
+The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the use-rules audit, the competency catalog, clause coverage, and the reference audit. `cq/foundational-cq.ttl` asks that the spine imports gUFO and markup. `cq/canonicalization-cq.ttl` and `cq/citations-cq.ttl` are the later catalogs. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. Sibling checkouts `../gufo-markup` and `../gufo-citation` supply those imports. XML, Namespaces, and XPath are not imported: the XML and Namespaces editions differ, and the XPath data-model fragment carries axioms these recommendations do not share.
 
 Definitions in the Turtle are original wording. `c14n:specQuote` is declared and unused.
 
@@ -29,9 +29,9 @@ When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling
 references/                    pinned edition (PDF files are gitignored)
 ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain class
 ontology/foundational-abox.ttl Phase 1 examples. Empty: the spine has no domain class
-ontology/canonicalization.ttl  the event, the octet sequence, and the XPath data-model import
+ontology/canonicalization.ttl  the event, the octet sequence, and the roles in this namespace
 ontology/canonicalization-abox.ttl  examples for that module
-ontology/alignment.ttl         markup:alignsWith xml1:Document. Does not import XML
+ontology/alignment.ttl         markup:alignsWith. Does not import XML or XPath
 ontology/citations.ttl         edition records. The only import of the citation vocabulary
 ontology/clauses.ttl           leaf manifest
 ontology/coverage.ttl          one Coverage- entry per leaf

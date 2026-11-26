@@ -1,5 +1,4 @@
 @prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
-@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
@@ -9,29 +8,31 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-# Reasoned module. Imports the XPath 1.0 data model and, through it, the
-# XPath spine. Does not import the citation vocabulary, XML, Namespaces,
-# or the XPath expression, location, or function modules.
+# Reasoned module. Imports the canonicalization spine, and through it gUFO
+# and markup. Does not import the citation vocabulary, XML, Namespaces, or
+# any XPath module.
 
 <https://hiltonroscoe.com/ns/gufo/c14n#canonicalization> a owl:Ontology ;
-    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#data-model> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/c14n#> ;
     dc:title "gUFO canonicalization"@en ;
     rdfs:comment """
         Domain module for Canonical XML 1.1 (2 May 2008) and Exclusive XML
         Canonicalization 1.0 (18 July 2002). Decisions are fixed here, before
         the class axioms.
 
-        T5 import. Both recommendations cite XPath 1.0, 16 November 1999.
-        That is the edition gUFO-XPath models. The imported subset is the
-        data-model module: the unordered node-set, the seven node kinds, the
-        expanded name, and the expression class declared on the spine that
-        module imports. No owner axiom of the node-set is false of the input.
-        Both recommendations use it as a mathematical set. Document order is
-        a property of nodes, not a subclass of the ordered sequence, which the
-        node-set is disjoint with. The expression, location, and function
-        modules are not imported. This recommendation does not adopt that
-        language as its own. The default expression that builds a node-set
-        from an octet stream is an expression, and that axiom holds.
+        Related, different identity. Both recommendations cite XPath 1.0,
+        16 November 1999. That is the edition gUFO-XPath models. The unordered
+        node-set is the same idea. The data-model fragment is not imported.
+        Two of its axioms are not shared: the XML 1.1 lexical regime, and the
+        implementation-dependent relative namespace URI. Canonical XML 1.1 is
+        not defined for XML 1.1. It requires an operation failure on a relative
+        namespace URI and forbids converting that URI to an absolute URI.
+        The shared fact is markup:alignsWith in ontology/alignment.ttl. This
+        module does not import the XPath spine or the data-model, expression,
+        location, or function modules. It does not declare a second node-set,
+        element, or namespace class. An apex, an orphan, and a visibly utilized
+        namespace stay in this namespace. They are not subclasses of the XPath
+        classes.
 
         T2 citation, not an import. Canonical XML 1.1 cites XML 1.0 Fourth
         Edition, 16 August 2006. Exclusive cites XML 1.0 Second Edition,
@@ -57,9 +58,8 @@
         The inclusive method copies simple inheritable attributes and does
         not inherit xml:id. The exclusive method does not copy ancestor
         xml:lang or xml:space. The exclusive event is therefore not a
-        subclass of the inclusive event. An apex and an orphan are roles of
-        an element node. The XPath parent axiom still holds of the input
-        tree. A visibly utilized namespace node is still a namespace node.
+        subclass of the inclusive event. An apex and an orphan stay in this
+        namespace. A visibly utilized namespace stays in this namespace.
         The prefix list is a datatype on the exclusive event. The element
         that spells the list is not that parameter.
     """@en .
@@ -107,10 +107,9 @@ c14n:OctetSequence a owl:Class , gufo:AbstractIndividualType ;
 
 c14n:CanonicalOctetSequence a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf c14n:OctetSequence ;
-    owl:disjointWith xpath:NodeSet , xpath:StringValue ;
     rdfs:label "canonical octet sequence"@en ;
     skos:definition "UTF-8 octets produced by a canonicalization. The XML declaration is omitted and the document type is omitted."@en ;
-    rdfs:comment "UTF-8 octets produced by a canonicalization. The XML declaration is omitted and the document type is omitted. A subset serialization need not be one document element. This class is not a subclass of xml1:Document: that class is a functional complex with exactly one document element and exactly one document type, and those axioms are false of these octets. It is not a subclass of xpath:StringValue, a sequence of UCS characters. It is not a subclass of xpath:NodeSet. Alignment with the document class is markup:alignsWith in ontology/alignment.ttl, which does not import the XML ontology."@en ;
+    rdfs:comment "UTF-8 octets produced by a canonicalization. The XML declaration is omitted and the document type is omitted. A subset serialization need not be one document element. This class is not a subclass of xml1:Document: that class is a functional complex with exactly one document element and exactly one document type, and those axioms are false of these octets. Alignment with the document class is markup:alignsWith in ontology/alignment.ttl, which does not import the XML ontology. The octets are not a node-set and not a sequence of UCS characters. Those classes are not named here, because the XPath data-model fragment is not imported."@en ;
     cov:clauseNumber "3-6-utf-8-encoding" ;
     cov:clauseNumber "4-1-no-xml-declaration" .
 
@@ -132,28 +131,31 @@ c14n:ExclusiveCanonicalXmlLanguage a owl:Class , gufo:AbstractIndividualType ;
     rdfs:comment "Abstract individual under markup:FormalLanguage. A different rule-set from the inclusive language."@en .
 
 # ---------------------------------------------------------------------------
-# Roles of XPath nodes. The owner parent and namespace axioms still hold.
+# Roles that stay in this namespace. Not subclasses of the XPath classes
+# while the data-model fragment is not imported. A role mixin supplies no
+# identity kind of its own, so these classes do not declare an element kind
+# or a namespace kind.
 # ---------------------------------------------------------------------------
 
-c14n:OrphanNode a owl:Class , gufo:Role ;
-    rdfs:subClassOf xpath:ElementNode ;
+c14n:OrphanNode a owl:Class , gufo:RoleMixin ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
     rdfs:label "orphan node"@en ;
-    skos:definition "An element node whose parent element node is not in the document subset being canonicalized."@en ;
-    rdfs:comment "A role of an element node. The XPath parent axiom still holds of the input tree: the element node has one tree parent. This role does not remove that parent and does not assert a new one."@en ;
+    skos:definition "An element whose parent element is not in the document subset being canonicalized."@en ;
+    rdfs:comment "A role mixin of a functional complex. An element is a complex of parts, so the particular is an object. The class stays in this namespace. It is not a subclass of the XPath element node, and this module does not declare a second element class. The parent in the input tree is outside the subset. This class does not remove that parent and does not assert a new one. Alignment is markup:alignsWith in ontology/alignment.ttl."@en ;
     cov:clauseNumber "2-4-document-subsets" .
 
-c14n:ApexNode a owl:Class , gufo:Role ;
+c14n:ApexNode a owl:Class , gufo:RoleMixin ;
     rdfs:subClassOf c14n:OrphanNode ;
     rdfs:label "apex node"@en ;
-    skos:definition "An element node in a document subset that has no element-node ancestor in that subset."@en ;
-    rdfs:comment "A role of an orphan element node. There is no element ancestor in the subset, so the parent element is not in the subset. The node remains an element node of the input tree."@en ;
+    skos:definition "An element in a document subset that has no element ancestor in that subset."@en ;
+    rdfs:comment "A role mixin that specializes the orphan. There is no element ancestor in the subset, so the parent element is not in the subset. The class stays in this namespace and is not a subclass of the XPath element node."@en ;
     cov:clauseNumber "2-4-document-subsets" .
 
-c14n:VisiblyUtilizedNamespace a owl:Class , gufo:Role ;
-    rdfs:subClassOf xpath:NamespaceNode ;
+c14n:VisiblyUtilizedNamespace a owl:Class , gufo:RoleMixin ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
     rdfs:label "visibly utilized namespace"@en ;
-    skos:definition "A namespace node that the exclusive method renders because its prefix is visibly utilized or named in the inclusive prefix list."@en ;
-    rdfs:comment "A role of a namespace node. Rendering it is a decision of the exclusive event. The node is still a namespace node, not a different node kind, and not an attribute node."@en ;
+    skos:definition "A namespace binding that the exclusive method renders because its prefix is visibly utilized or named in the inclusive prefix list."@en ;
+    rdfs:comment "A role mixin of an intrinsic mode. A namespace binding is an aspect of an element, not a complex of parts. The class stays in this namespace. It is not a subclass of the XPath namespace node, and this module does not declare a second namespace class. Rendering it is a decision of the exclusive event."@en ;
     cov:clauseNumber "3-specification-of-exclusive-xml-canonicalization" .
 
 c14n:RetainedNamespacePrefix a owl:Class , gufo:AbstractIndividualType ;
@@ -172,7 +174,7 @@ c14n:hasInputNodeSet a owl:ObjectProperty ;
     rdfs:label "has input node-set"@en ;
     skos:definition "The unordered node-set the event canonicalizes, when the input is a node-set."@en ;
     rdfs:domain c14n:Canonicalization ;
-    rdfs:range xpath:NodeSet ;
+    rdfs:comment "The input is an unordered node-set. This property has no range in the XPath namespace. This module does not declare a second node-set class, and it does not import the data-model fragment that declares one."@en ;
     cov:clauseNumber "2-1-data-model" .
 
 c14n:hasInputOctetStream a owl:ObjectProperty ;
@@ -208,6 +210,5 @@ c14n:hasDefaultExpression a owl:ObjectProperty ;
     rdfs:label "has default expression"@en ;
     skos:definition "The expression that builds a node-set from an octet stream."@en ;
     rdfs:domain c14n:Canonicalization ;
-    rdfs:range xpath:Expression ;
-    rdfs:comment "The expression class holds: evaluating it yields a node-set. The expression language modules are not imported."@en ;
+    rdfs:comment "The event can carry the expression that builds a node-set from an octet stream. The XPath spine and the expression, location, and function modules are not imported, so this property has no range in the XPath namespace."@en ;
     cov:clauseNumber "DefaultExpression" .

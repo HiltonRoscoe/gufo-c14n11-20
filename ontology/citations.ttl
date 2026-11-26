@@ -19,9 +19,11 @@
     rdfs:comment """
         Citation records for publications these recommendations name when
         another ontology models a different edition, and for editions this
-        ontology does not axiomatize. XPath 1.0 is not in this file: both
+        ontology does not axiomatize. XPath 1.0 is not in this file. Both
         recommendations cite 16 November 1999, and that is the modeled
-        edition, so the data-model module is imported instead.
+        edition, so the row is not a differing-edition citation. The
+        data-model fragment is not imported: two of its axioms are not
+        shared. The shared fact is markup:alignsWith in ontology/alignment.ttl.
     """@en .
 
 c14n:citedXmlFourth a markup:ReferencedPublication ;

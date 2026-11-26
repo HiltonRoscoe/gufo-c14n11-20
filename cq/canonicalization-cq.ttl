@@ -16,19 +16,12 @@
     cq:left c14n:InclusiveCanonicalization ;
     cq:right c14n:ExclusiveCanonicalization .
 
-<https://hiltonroscoe.com/ns/gufo/c14n#cq-octets-not-nodeset> a cq:Question ;
-    cq:id "octets-not-nodeset" ;
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-languages-disjoint> a cq:Question ;
+    cq:id "languages-disjoint" ;
     cq:polarity "negative" ;
     cq:form "disjoint" ;
-    cq:left c14n:CanonicalOctetSequence ;
-    cq:right xpath:NodeSet .
-
-<https://hiltonroscoe.com/ns/gufo/c14n#cq-octets-not-string> a cq:Question ;
-    cq:id "octets-not-string" ;
-    cq:polarity "negative" ;
-    cq:form "disjoint" ;
-    cq:left c14n:CanonicalOctetSequence ;
-    cq:right xpath:StringValue .
+    cq:left c14n:CanonicalXmlLanguage ;
+    cq:right c14n:ExclusiveCanonicalXmlLanguage .
 
 <https://hiltonroscoe.com/ns/gufo/c14n#cq-not-both-methods> a cq:Question ;
     cq:id "not-both-methods" ;
@@ -46,25 +39,13 @@
     cq:expectedCount 1 ;
     cq:sparql """
         PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
-        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
         ASK {
           c14n:exampleInclusive a c14n:InclusiveCanonicalization ;
             c14n:hasInputNodeSet c14n:exampleNodeSet ;
             c14n:emits c14n:exampleOctets .
-          c14n:exampleNodeSet a xpath:NodeSet .
           c14n:exampleOctets a c14n:CanonicalOctetSequence .
+          c14n:exampleApex a c14n:ApexNode , c14n:OrphanNode .
         }
-        """ .
-
-<https://hiltonroscoe.com/ns/gufo/c14n#cq-apex-element> a cq:Question ;
-    cq:id "apex-is-element" ;
-    cq:polarity "positive" ;
-    cq:form "entailment" ;
-    cq:expectedCount 1 ;
-    cq:sparql """
-        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
-        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-        ASK { c14n:exampleApex a xpath:ElementNode }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/c14n#cq-octets-align> a cq:Question ;
@@ -77,4 +58,20 @@
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
         ASK { c14n:CanonicalOctetSequence markup:alignsWith xml1:Document }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-xpath-align> a cq:Question ;
+    cq:id "roles-align-xpath" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        ASK {
+          c14n:OrphanNode markup:alignsWith xpath:ElementNode .
+          c14n:ApexNode markup:alignsWith xpath:ElementNode .
+          c14n:VisiblyUtilizedNamespace markup:alignsWith xpath:NamespaceNode .
+        }
         """ .
