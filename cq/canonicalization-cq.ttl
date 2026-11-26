@@ -75,3 +75,15 @@
           c14n:VisiblyUtilizedNamespace markup:alignsWith xpath:NamespaceNode .
         }
         """ .
+
+<https://hiltonroscoe.com/ns/gufo/c14n#cq-input-aligns-nodeset> a cq:Question ;
+    cq:id "input-aligns-nodeset" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX c14n: <https://hiltonroscoe.com/ns/gufo/c14n#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        ASK { c14n:ReadInput markup:alignsWith xpath:NodeSet }
+        """ .

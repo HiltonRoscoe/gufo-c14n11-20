@@ -50,8 +50,14 @@ class CanonicalizationGateTest {
         assertTrue(aligned.contains("c14n:ApexNode markup:alignsWith xpath:ElementNode"));
         assertTrue(aligned.contains("c14n:VisiblyUtilizedNamespace markup:alignsWith xpath:NamespaceNode"));
         assertTrue(aligned.contains("c14n:CanonicalOctetSequence markup:alignsWith xml1:Document"));
+        assertTrue(aligned.contains("c14n:ReadInput markup:alignsWith xpath:NodeSet"));
+        assertFalse(aligned.contains("no local subject"));
+        assertFalse(aligned.contains("rdfs:subClassOf xpath:"));
         assertTrue(aligned.contains("XML 1.1 lexical regime"));
         assertTrue(aligned.contains("implementation-dependent relative namespace URI"));
+        assertTrue(aligned.contains("not defined for XML 1.1"));
+        assertTrue(aligned.contains("operation failure on a relative namespace URI"));
+        assertTrue(text.contains("not a second node-set class"));
 
         for (String relative : List.of(
                 "ontology/canonicalization.ttl",

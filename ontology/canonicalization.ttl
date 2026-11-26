@@ -27,10 +27,12 @@
         implementation-dependent relative namespace URI. Canonical XML 1.1 is
         not defined for XML 1.1. It requires an operation failure on a relative
         namespace URI and forbids converting that URI to an absolute URI.
-        The shared fact is markup:alignsWith in ontology/alignment.ttl. This
-        module does not import the XPath spine or the data-model, expression,
-        location, or function modules. It does not declare a second node-set,
-        element, or namespace class. An apex, an orphan, and a visibly utilized
+        The shared fact is markup:alignsWith in ontology/alignment.ttl. The
+        input the event reads is c14n:ReadInput. That class aligns with the
+        XPath node-set. It is not a second node-set class. This module does
+        not import the XPath spine or the data-model, expression, location,
+        or function modules. It does not declare a second node-set, element,
+        or namespace class. An apex, an orphan, and a visibly utilized
         namespace stay in this namespace. They are not subclasses of the XPath
         classes.
 
@@ -167,14 +169,23 @@ c14n:RetainedNamespacePrefix a owl:Class , gufo:AbstractIndividualType ;
     cov:clauseNumber "4-4-no-namespace-prefix-rewriting" .
 
 # ---------------------------------------------------------------------------
-# Parameters of the event. No exclusive cardinality between the two inputs.
+# The input the event reads, then the parameters of the event.
+# No exclusive cardinality between the two inputs.
 # ---------------------------------------------------------------------------
+
+c14n:ReadInput a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "read input"@en ;
+    skos:definition "The unordered collection of nodes a canonicalization reads."@en ;
+    rdfs:comment "The input the canonicalization event reads. It is not a second node-set class. It is not a subclass of the XPath node-set. Alignment is markup:alignsWith in ontology/alignment.ttl."@en ;
+    cov:clauseNumber "2-1-data-model" .
 
 c14n:hasInputNodeSet a owl:ObjectProperty ;
     rdfs:label "has input node-set"@en ;
     skos:definition "The unordered node-set the event canonicalizes, when the input is a node-set."@en ;
     rdfs:domain c14n:Canonicalization ;
-    rdfs:comment "The input is an unordered node-set. This property has no range in the XPath namespace. This module does not declare a second node-set class, and it does not import the data-model fragment that declares one."@en ;
+    rdfs:range c14n:ReadInput ;
+    rdfs:comment "The range is the input the event reads. That class is not a second node-set class. This property has no range in the XPath namespace."@en ;
     cov:clauseNumber "2-1-data-model" .
 
 c14n:hasInputOctetStream a owl:ObjectProperty ;

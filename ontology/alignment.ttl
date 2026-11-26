@@ -19,9 +19,9 @@
         Exclusive cites the Second Edition, October 2000. This module does
         not import https://hiltonroscoe.com/ns/gufo/xml#.
 
-        The unordered node-set is the same idea as the XPath node-set. This
-        ontology does not declare a second node-set class, so that idea has
-        no local subject. The orphan, the apex, and the visibly utilized
+        The input the canonicalization event reads is c14n:ReadInput. That
+        class aligns with the XPath node-set. It is not a second node-set
+        class. The orphan, the apex, and the visibly utilized
         namespace stay in the canonicalization namespace and align with the
         XPath element node and the XPath namespace node. They are not
         subclasses of those classes. This module does not import
@@ -47,3 +47,5 @@ c14n:OrphanNode markup:alignsWith xpath:ElementNode .
 c14n:ApexNode markup:alignsWith xpath:ElementNode .
 
 c14n:VisiblyUtilizedNamespace markup:alignsWith xpath:NamespaceNode .
+
+c14n:ReadInput markup:alignsWith xpath:NodeSet .

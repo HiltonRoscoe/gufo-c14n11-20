@@ -45,9 +45,10 @@
         is not defined for XML 1.1. It requires an operation failure on a relative
         namespace URI and forbids converting that URI to an absolute URI.
         The shared fact is markup:alignsWith in ontology/alignment.ttl.
-        The spine, the data-model module, and the expression, location, and
-        function modules are not imported. This ontology does not declare a
-        second node-set, element, or namespace class. An apex, an orphan, and
+        The input the event reads is that alignment's subject. It is not a
+        second node-set class. The spine, the data-model module, and the
+        expression, location, and function modules are not imported. This
+        ontology does not declare a second node-set, element, or namespace class. An apex, an orphan, and
         a visibly utilized namespace stay in this namespace. They are not
         subclasses of the XPath classes.
 

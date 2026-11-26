@@ -8,7 +8,7 @@
     rdfs:label "canonicalization examples"@en ;
     rdfs:comment "Examples for the competency questions. One inclusive event and one exclusive event. They are not the same event. The example node-set is not typed as an XPath class. This ontology does not declare a second node-set class."@en .
 
-c14n:exampleNodeSet
+c14n:exampleNodeSet a c14n:ReadInput ;
     rdfs:label "example node-set"@en .
 
 c14n:exampleApex a c14n:ApexNode ;
