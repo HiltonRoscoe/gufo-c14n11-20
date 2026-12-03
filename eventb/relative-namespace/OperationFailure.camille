@@ -1,0 +1,27 @@
+machine OperationFailure /* Inclusive canonicalization reports operation failure when a namespace URI is relative. No event rewrites that URI to an absolute form. */
+
+sees RelativeFailure
+
+variables
+  phase /* Whether failure has been reported. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  end
+
+  event fail /* Clause 2.1. A relative namespace URI disables a successful canonical form. */
+  any relative
+  where
+  @grd_phase phase=ready
+  @grd_bool relative∈BOOL
+  @grd_relative relative=TRUE
+  then
+  @act_phase phase ≔ failed
+  end
+
+end

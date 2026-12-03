@@ -1,0 +1,13 @@
+context RelativeFailure /* Shallow context for the 2 May 2008 failure on a relative namespace URI. Phase is machine state. It is not a gUFO class, and it is not an XML fatal error. The canonicalization module does not import this file. */
+
+sets
+  Phase /* Outcome of the inclusive method when a namespace URI may be relative. */
+
+constants
+  ready
+  failed
+
+axioms
+  @phases partition(Phase,{ready},{failed}) /* The method is ready, or it has reported operation failure. */
+
+end

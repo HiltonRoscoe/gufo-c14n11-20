@@ -1,0 +1,35 @@
+machine OperationFailure_flag /* Concrete flag for OperationFailure. phase is retained. reported records the failure. The gluing invariant is phase = failed exactly when reported is TRUE. */
+
+refines OperationFailure
+
+sees RelativeFailure
+
+variables
+  phase /* Retained from OperationFailure. */
+  reported /* Operation failure was reported. Not a second class beside an octet sequence. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_reported reported∈BOOL
+  @glue phase=failed⇔reported=TRUE /* Gluing invariant. Failure is exactly the report. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  @init_reported reported ≔ FALSE
+  end
+
+  event fail /* Same relative guard as the abstract event, and record the report. */
+  refines fail
+  any relative
+  where
+  @grd_phase phase=ready
+  @grd_bool relative∈BOOL
+  @grd_relative relative=TRUE
+  then
+  @act_phase phase ≔ failed
+  @act_reported reported ≔ TRUE
+  end
+
+end

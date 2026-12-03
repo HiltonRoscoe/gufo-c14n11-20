@@ -1,0 +1,35 @@
+machine OmitComments_flag /* Concrete flag for OmitComments. phase is retained. commentsOmitted records the exclusion. The gluing invariant is phase = omitted exactly when commentsOmitted is TRUE. */
+
+refines OmitComments
+
+sees CommentExclusion
+
+variables
+  phase /* Retained from OmitComments. */
+  commentsOmitted /* The required form excluded comments. Not a comment-node class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_omitted commentsOmitted∈BOOL
+  @glue phase=omitted⇔commentsOmitted=TRUE /* Gluing invariant. Omission is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  @init_omitted commentsOmitted ≔ FALSE
+  end
+
+  event exclude /* Same false parameter as the abstract event, and record the exclusion. */
+  refines exclude
+  any comments
+  where
+  @grd_phase phase=ready
+  @grd_bool comments∈BOOL
+  @grd_comments comments=FALSE
+  then
+  @act_phase phase ≔ omitted
+  @act_omitted commentsOmitted ≔ TRUE
+  end
+
+end
