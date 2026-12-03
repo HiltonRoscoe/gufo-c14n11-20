@@ -1,0 +1,65 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+
+# Operation failure on a relative namespace URI.
+# Not part of the reasoned ontology. The canonicalization module does not
+# import this document or the vocabulary. The vocabulary is
+# https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/c14n#relative-namespace-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Canonical XML relative-namespace Event-B coverage"@en ;
+    rdfs:comment "Clause 2.1 of the 2 May 2008 recommendation. The development is eventb/relative-namespace/."@en .
+
+c14n:EventB-failure-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RelativeFailure.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Transition; claim: phase is ready or failed. Enumerated machine state. Not a gUFO class and not an XML fatal error."@en ;
+    rdfs:label "failure phase Event-B coverage"@en .
+
+c14n:EventB-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "OperationFailure.bum" ;
+    ebcov:rodinElement "fail" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "relative∈BOOL" ;
+    ebcov:guard "relative=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Transition; claim: phase=ready and relative=TRUE, then phase ≔ failed. Clause 2.1 requires an operation failure when a namespace URI is relative, and it forbids a parser that rewrites that URI to an absolute form. The failure is the whole sentence: there is no absolute-URI event. The 2 May 2008 method is c14n:InclusiveCanonicalization. c14n:ExclusiveCanonicalization is the 15 March 2001 method with exceptions and is not this event. The relative URI is a parameter, not a class of https://hiltonroscoe.com/ns/gufo/uri#."@en ;
+    rdfs:label "fail Event-B coverage"@en .
+
+c14n:EventB-fail-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OperationFailure_flag.bum" ;
+    ebcov:rodinElement "fail" ;
+    ebcov:refines "fail" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "relative∈BOOL" ;
+    ebcov:guard "relative=TRUE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "reported ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Transition; claim: phase=ready and relative=TRUE, then phase ≔ failed and reported ≔ TRUE. The concrete event records the report. The relative guard is not weakened, and no absolute-URI action is added."@en ;
+    rdfs:label "fail refinement Event-B coverage"@en .
+
+c14n:EventB-fail-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OperationFailure_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Transition; claim: phase=failed exactly when reported is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "failure gluing invariant"@en .
+
+c14n:EventB-reported a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OperationFailure_flag.bum" ;
+    ebcov:rodinElement "reported" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Transition; claim: reported records the operation failure. The flag is machine state. It is not a fatal-error class, and c14n:emits stays the link to the octet sequence."@en ;
+    rdfs:label "reported flag Event-B coverage"@en .

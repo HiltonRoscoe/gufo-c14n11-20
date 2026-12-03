@@ -1,0 +1,72 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+
+# Required exclusion of comments.
+# Not part of the reasoned ontology. The canonicalization module does not
+# import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/c14n#omit-comments-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Canonical XML comment-exclusion Event-B coverage"@en ;
+    rdfs:comment "Clauses 2.1 and 2.3 of the 2 May 2008 recommendation. The development is eventb/omit-comments/."@en .
+
+c14n:EventB-exclusion-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:clauseNumber "2-3-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CommentExclusion.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Transition; claim: phase is ready or omitted. Enumerated machine state. Not a gUFO class."@en ;
+    rdfs:label "exclusion phase Event-B coverage"@en .
+
+c14n:EventB-exclude a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:clauseNumber "2-3-processing-model" ;
+    ebcov:status "machine" ;
+    ebcov:subject c14n:CanonicalOctetSequence ;
+    ebcov:rodinComponent "OmitComments.bum" ;
+    ebcov:rodinElement "exclude" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "comments∈BOOL" ;
+    ebcov:guard "comments=FALSE" ;
+    ebcov:action "phase ≔ omitted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: https://hiltonroscoe.com/ns/gufo/c14n#CanonicalOctetSequence; class: Transition; claim: phase=ready and comments=FALSE, then phase ≔ omitted. Clause 2.1 requires a canonical form that excludes comments. Clause 2.3 writes nothing for a comment node in that form. The after-state is the absence of comment text, not a character template. c14n:rendersComments stays the datatype parameter and is not a second class."@en ;
+    rdfs:label "exclude Event-B coverage"@en .
+
+c14n:EventB-exclude-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:clauseNumber "2-3-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject c14n:CanonicalOctetSequence ;
+    ebcov:rodinComponent "OmitComments_flag.bum" ;
+    ebcov:rodinElement "exclude" ;
+    ebcov:refines "exclude" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "comments∈BOOL" ;
+    ebcov:guard "comments=FALSE" ;
+    ebcov:action "phase ≔ omitted" ;
+    ebcov:action "commentsOmitted ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: https://hiltonroscoe.com/ns/gufo/c14n#CanonicalOctetSequence; class: Transition; claim: phase=ready and comments=FALSE, then phase ≔ omitted and commentsOmitted ≔ TRUE. The concrete event records the exclusion. The false parameter is not weakened into the with-comments template."@en ;
+    rdfs:label "exclude refinement Event-B coverage"@en .
+
+c14n:EventB-exclude-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:clauseNumber "2-3-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject c14n:CanonicalOctetSequence ;
+    ebcov:rodinComponent "OmitComments_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: https://hiltonroscoe.com/ns/gufo/c14n#CanonicalOctetSequence; class: Transition; claim: phase=omitted exactly when commentsOmitted is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "exclusion gluing invariant"@en .
+
+c14n:EventB-comments-omitted a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:clauseNumber "2-3-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OmitComments_flag.bum" ;
+    ebcov:rodinElement "commentsOmitted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Transition; claim: commentsOmitted records that the required form wrote no comment text. The flag is machine state. It is not a comment-node class."@en ;
+    rdfs:label "commentsOmitted flag Event-B coverage"@en .

@@ -1,0 +1,264 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix c14n: <https://hiltonroscoe.com/ns/gufo/c14n#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+# Sentences of the 2 May 2008 and 18 July 2002 recommendations that are
+# not the two developments. Not part of the reasoned ontology. Does not
+# import the canonicalization module. The closure of a classified sentence
+# is https://hiltonroscoe.com/ns/gufo/c14n#canonicalization, which imports
+# https://hiltonroscoe.com/ns/gufo/c14n#, which imports gUFO and markup.
+
+<https://hiltonroscoe.com/ns/gufo/c14n#behavioral-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Canonical XML Event-B sentences left out of the machines"@en ;
+    rdfs:comment "Classification, undetermined readings, missing imports, and the character formulas the Event-B fragment rejects. The two machines are not repeated."@en .
+
+c14n:EventB-xpath-node-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. Clause 2.1 defines the method on an XPath node-set and converts an octet stream into that node-set. xpath:NodeSet is declared on the XPath spine. This closure does not import that ontology. c14n:ReadInput aligns with the node-set and is not a second node-set class, so the conversion is not retargeted onto it."@en ;
+    rdfs:label "XPath node-set Event-B coverage"@en .
+
+c14n:EventB-xpath-node-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#data-model. Clause 2.1 lists root, element, comment, processing-instruction, text, attribute, and namespace nodes. Those classes are declared in the XPath data-model module. c14n:ApexNode, c14n:OrphanNode, and c14n:VisiblyUtilizedNamespace stay in this namespace and are not subclasses of them."@en ;
+    rdfs:label "XPath node kinds Event-B coverage"@en .
+
+c14n:EventB-inputs a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:Canonicalization ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#Canonicalization; class: Classification; claim: c14n:hasInputNodeSet and c14n:hasInputOctetStream. The first parameter is the local input or an octet stream. The module states no exclusive cardinality between them. Support for the octet stream is a capability of the event, not a phase. The XPath node-set that the edition names is the separate not-imported sentence."@en ;
+    rdfs:label "input parameters Event-B coverage"@en .
+
+c14n:EventB-node-set-optional a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.1 recommends node-set input for document subsets and does not require it. The edition does not choose whether an implementation accepts that input."@en ;
+    rdfs:label "optional node-set input Event-B coverage"@en .
+
+c14n:EventB-comment-parameter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:Canonicalization ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#Canonicalization; class: Classification; claim: datatype c14n:rendersComments. The second parameter is the boolean that says whether comments are written. It is part of the event. The required exclusion is the omit-comments machine. Support for the with-comments form is recommended, and its character template is the rejected node-text sentence."@en ;
+    rdfs:label "comment parameter Event-B coverage"@en .
+
+c14n:EventB-xml-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 2.1 requires a well-formed document and, in order, line-feed normalization, attribute-value normalization, CDATA replacement, and entity expansion, performed as a validating processor would, including default attributes. Those are XML 1.0 events. gufo-xml1.0 main already discharges them. This closure does not import https://hiltonroscoe.com/ns/gufo/xml#, and this development does not restate those machines. The four tasks are that pipeline, not a phase of c14n:InclusiveCanonicalization."@en ;
+    rdfs:label "XML processor Event-B coverage"@en .
+
+c14n:EventB-validation-optional a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.1 says the input need not be validated. The edition does not choose a validity report, so this development has no validity event."@en ;
+    rdfs:label "optional validation Event-B coverage"@en .
+
+c14n:EventB-ucs-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#data-model. Clause 2.1 requires UTF-8 and UTF-16 input to be translated into UCS characters, and it strips a leading UTF-16 byte-order mark. The data-model module represents text in that character domain. This closure does not import it. The output UTF-8 octets are a different sentence."@en ;
+    rdfs:label "UCS input Event-B coverage"@en .
+
+c14n:EventB-optional-encodings a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 2.1 recommends ISO-8859-1 and leaves every other input encoding optional. The edition does not choose which of those encodings an implementation accepts."@en ;
+    rdfs:label "optional input encodings Event-B coverage"@en .
+
+c14n:EventB-whitespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#data-model. Clause 2.1 preserves whitespace inside the root and discards whitespace outside it. The kept characters are an XPath text node, and the discarded characters do not become one. That node class is not in this closure."@en ;
+    rdfs:label "whitespace Event-B coverage"@en .
+
+c14n:EventB-default-expression a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#expressions. Clause 2.1 sets an initial XPath evaluation context and evaluates the default expression that selects every node, or every node except comments when the comment parameter is false. c14n:hasDefaultExpression has no range, because the expression module is not imported. The expression is not retargeted onto c14n:ReadInput."@en ;
+    rdfs:label "default expression Event-B coverage"@en .
+
+c14n:EventB-nfc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/charmod#. Clause 2.1 requires Normalization Form C when a non-UCS encoding is converted to characters. That form is UAX 15, a citation. https://hiltonroscoe.com/ns/gufo/charmod# is the family's character-model ontology, it is a different document, and this closure does not import it. No class here is a normalization form."@en ;
+    rdfs:label "normalization form C Event-B coverage"@en .
+
+c14n:EventB-retained-prefix a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-data-model" ;
+    ebcov:clauseNumber "2-3-processing-model" ;
+    ebcov:clauseNumber "4-4-no-namespace-prefix-rewriting" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:RetainedNamespacePrefix ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#RetainedNamespacePrefix; class: Classification; claim: subclass markup:Constraint. The prefix written in an output QName is the prefix from the input. Clause 2.1 requires the processor to keep that prefix, clause 2.3 states the same rule, and clause 4.4 explains why rewriting is rejected. The constraint is not a phase, and the harm argument adds no second event."@en ;
+    rdfs:label "retained prefix Event-B coverage"@en .
+
+c14n:EventB-node-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:subject c14n:CanonicalOctetSequence ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: https://hiltonroscoe.com/ns/gufo/c14n#CanonicalOctetSequence; class: Transition; claim: a node in the input, then the representative characters of that node. Clause 2.3 generates brackets, the QName, escapes, namespace declarations, attribute quotes, processing-instruction delimiters, and, when comments are requested, the comment delimiters around the string value. The formula is rejected: this family's Event-B fragment has no string concatenation, so text ≔ open+name cannot be written. The required comment exclusion is a different after-state and is the omit-comments machine. This sentence is not weakened to a flag that drops the characters."@en ;
+    rdfs:label "node text Event-B coverage"@en .
+
+c14n:EventB-node-removal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-processing-model" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath10#. Clause 2.3 removes an element and the nodes it dominates from the node-set after their text is generated, and it processes each node once. The value that changes is the XPath node-set. c14n:ReadInput is not that class."@en ;
+    rdfs:label "node-set removal Event-B coverage"@en .
+
+c14n:EventB-utf8-bytes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-processing-model" ;
+    ebcov:clauseNumber "3-6-utf-8-encoding" ;
+    ebcov:status "recorded" ;
+    ebcov:subject c14n:CanonicalOctetSequence ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: https://hiltonroscoe.com/ns/gufo/c14n#CanonicalOctetSequence; class: Transition; claim: the UCS characters of the canonical form, then their UTF-8 octets, with no leading byte-order mark. Clause 2.3 encodes the generated characters, and clause 3.6 shows that encoding. The formula is rejected: this family's Event-B fragment has no integer or bit operators, so octet ≔ code÷64 cannot be written. The sentence is not weakened to a flag that forgets which octets were produced. gufo-rfc3629-utf8 already discharges UTF-8 well-formedness, and this closure does not import that ontology, so those machines are not restated."@en ;
+    rdfs:label "UTF-8 octets Event-B coverage"@en .
+
+c14n:EventB-utf8-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-6-utf-8-encoding" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:CanonicalOctetSequence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#CanonicalOctetSequence; class: Classification; claim: the sequence is UTF-8 octets. That encoding is part of the individual. The byte procedure that produces a particular sequence is the rejected transition, not this classification."@en ;
+    rdfs:label "UTF-8 class Event-B coverage"@en .
+
+c14n:EventB-no-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-no-xml-declaration" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:CanonicalOctetSequence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#CanonicalOctetSequence; class: Classification; claim: the sequence omits the XML declaration and the document type. Both omissions are part of the individual. That is why the sequence is not a subclass of an XML document. https://hiltonroscoe.com/ns/gufo/xml# is not imported, and the alignment does not make the subclass."@en ;
+    rdfs:label "omitted declaration Event-B coverage"@en .
+
+c14n:EventB-future-xml a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-no-xml-declaration" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 4.1 says the method may not apply to a future XML version without modification, and it does not choose that modification. This development has no second method."@en ;
+    rdfs:label "future XML Event-B coverage"@en .
+
+c14n:EventB-inclusive-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-document-subsets" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:InclusiveCanonicalization ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; class: Classification; claim: subclass c14n:Canonicalization and disjoint c14n:ExclusiveCanonicalization. The 2 May 2008 method is that event. It is not the 18 July 2002 event, and the disjointness is not a phase."@en ;
+    rdfs:label "inclusive event Event-B coverage"@en .
+
+c14n:EventB-orphan a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-document-subsets" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:OrphanNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#OrphanNode; class: Classification; claim: the role of an element whose parent element is outside the subset. The parent and the element are present together. The role does not remove the parent or assert a new one, and it is not a subclass of an XPath element node."@en ;
+    rdfs:label "orphan Event-B coverage"@en .
+
+c14n:EventB-apex a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-document-subsets" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:ApexNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#ApexNode; class: Classification; claim: subclass c14n:OrphanNode. An apex has no element ancestor in the subset, so its parent element is outside the subset. The subclass is not a phase."@en ;
+    rdfs:label "apex Event-B coverage"@en .
+
+c14n:EventB-inheritable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-document-subsets" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 2.4 copies the nearest xml:lang and xml:space from an omitted ancestor onto an element in the subset. Those attributes are XML attributes. This closure does not import https://hiltonroscoe.com/ns/gufo/xml#, and the copy is not retargeted onto c14n:OrphanNode."@en ;
+    rdfs:label "inheritable attributes Event-B coverage"@en .
+
+c14n:EventB-xmlid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-document-subsets" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlid#. Clause 2.4 does not inherit xml:id. That attribute is declared by the xml:id ontology, which this closure does not import. The omission is not a second carrier beside c14n:ApexNode."@en ;
+    rdfs:label "xml:id Event-B coverage"@en .
+
+c14n:EventB-xmlbase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-document-subsets" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlbase#. Clause 2.4 renders xml:base only when the joined value is non-empty, and it withholds an empty result. The attribute is the XML Base attribute. https://hiltonroscoe.com/ns/gufo/xmlbase# is not imported. A flag that merely says rendered would drop the attribute."@en ;
+    rdfs:label "xml:base rendering Event-B coverage"@en .
+
+c14n:EventB-base-join a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-document-subsets" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uri#. Clause 2.4 joins contiguous xml:base values by a modified remove-dot-segments procedure. The value produced is a URI reference. https://hiltonroscoe.com/ns/gufo/uri# is not imported. The join is not rewritten as a boolean."@en ;
+    rdfs:label "base URI join Event-B coverage"@en .
+
+c14n:EventB-other-xml-attributes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-document-subsets" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#InclusiveCanonicalization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 2.4 processes every other attribute in the XML namespace as an ordinary attribute. The ordinary attribute is an XML attribute, and that ontology is not imported."@en ;
+    rdfs:label "other XML attributes Event-B coverage"@en .
+
+c14n:EventB-exclusive-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "def-exclusive-XML-canonicalization" ;
+    ebcov:clauseNumber "3-specification-of-exclusive-xml-canonicalization" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:ExclusiveCanonicalization ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#ExclusiveCanonicalization; class: Classification; claim: disjoint c14n:InclusiveCanonicalization. The 18 July 2002 method is that event. It omits the ancestor copy of xml:lang and xml:space. Canonical XML of 15 March 2001 is cited and is not a superclass. The two languages c14n:CanonicalXmlLanguage and c14n:ExclusiveCanonicalXmlLanguage are disjoint formal languages and are not events."@en ;
+    rdfs:label "exclusive event Event-B coverage"@en .
+
+c14n:EventB-visibly-utilized a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-specification-of-exclusive-xml-canonicalization" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:VisiblyUtilizedNamespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#VisiblyUtilizedNamespace; class: Classification; claim: the role of a namespace binding the exclusive method renders because its prefix is visibly utilized or named in the inclusive prefix list. The role is an aspect of the element. It is not a subclass of an XPath namespace node, and the rendering decision is a separate sentence."@en ;
+    rdfs:label "visibly utilized namespace Event-B coverage"@en .
+
+c14n:EventB-inclusive-prefix a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-specification-of-exclusive-xml-canonicalization" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject c14n:ExclusiveCanonicalization ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/c14n#ExclusiveCanonicalization; class: Classification; claim: datatype c14n:inclusivePrefix. The inclusive prefix list is a string parameter of the exclusive event. The element that spells the list is not that parameter and is not a relator. Prefixes on the list are rendered by the inclusive character procedure, which is the rejected node-text sentence."@en ;
+    rdfs:label "inclusive prefix Event-B coverage"@en .
+
+c14n:EventB-exclusive-render a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-specification-of-exclusive-xml-canonicalization" ;
+    ebcov:status "recorded" ;
+    ebcov:subject c14n:VisiblyUtilizedNamespace ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#ExclusiveCanonicalization; carrier: https://hiltonroscoe.com/ns/gufo/c14n#VisiblyUtilizedNamespace; class: Transition; claim: the parent is in the node-set and the namespace is visibly utilized, and either no output ancestor has rendered the prefix or the nearest output ancestor that uses the prefix lacks that prefix and value, then the namespace is rendered. Clause 3 states that enabling condition. The formula is rejected: this family's Event-B fragment has no disjunction and no inequality, so unrendered∨different and prefix≠bound cannot be written. The sentence is not weakened to membership in a precomputed render set that hides the ancestor test."@en ;
+    rdfs:label "exclusive render Event-B coverage"@en .
+
+c14n:EventB-exclusive-empty-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-specification-of-exclusive-xml-canonicalization" ;
+    ebcov:status "recorded" ;
+    ebcov:subject c14n:CanonicalOctetSequence ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/c14n#ExclusiveCanonicalization; carrier: https://hiltonroscoe.com/ns/gufo/c14n#CanonicalOctetSequence; class: Transition; claim: the element visibly utilizes the default namespace, has no default namespace node, and its nearest output ancestor that utilizes the default has one, then the form contains an empty default declaration. Clause 3 replaces the inclusive rule for that declaration. The formula is rejected: this family's Event-B fragment has no negation, so ¬(default∈nodeSet) cannot be written. The empty declaration is the absence of a namespace node, not a member of c14n:VisiblyUtilizedNamespace."@en ;
+    rdfs:label "exclusive empty default Event-B coverage"@en .
+
+c14n:EventB-unaddressed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "w3c-recommendation-2-may-2008" ;
+    ebcov:clauseNumber "abstract" ;
+    ebcov:clauseNumber "status-of-this-document" ;
+    ebcov:clauseNumber "table-of-contents" ;
+    ebcov:clauseNumber "1-1-terminology" ;
+    ebcov:clauseNumber "1-2-applications" ;
+    ebcov:clauseNumber "1-3-limitations" ;
+    ebcov:clauseNumber "DefaultExpression" ;
+    ebcov:clauseNumber "3-1-pis-comments-and-outside-of-document-element" ;
+    ebcov:clauseNumber "3-2-whitespace-in-document-content" ;
+    ebcov:clauseNumber "3-3-start-and-end-tags" ;
+    ebcov:clauseNumber "elem4" ;
+    ebcov:clauseNumber " &apos;   &#x20;&#13;&#xa;&#9;   &apos; " ;
+    ebcov:clauseNumber "3-7-document-subsets" ;
+    ebcov:clauseNumber "4-2-no-character-model-normalization" ;
+    ebcov:clauseNumber "4-3-handling-of-whitespace-outside-document-element" ;
+    ebcov:clauseNumber "4-5-order-of-namespace-declarations-and-attributes" ;
+    ebcov:clauseNumber "4-6-superfluous-namespace-declarations" ;
+    ebcov:clauseNumber "4-7-propagation-of-default-namespace-declaration-in-document-subsets" ;
+    ebcov:clauseNumber "4-8-sorting-attributes-by-namespace-uri" ;
+    ebcov:clauseNumber "5-references" ;
+    ebcov:clauseNumber "XPath" ;
+    ebcov:clauseNumber "w3c-recommendation-18-july-2002" ;
+    ebcov:clauseNumber "2-1-a-simple-example" ;
+    ebcov:clauseNumber "2-2-general-problems-with-re-enveloping" ;
+    ebcov:clauseNumber "3-1-constrained-implementation-non-normative" ;
+    ebcov:clauseNumber "4-use-in-xml-security" ;
+    ebcov:clauseNumber "5-1-target-context" ;
+    ebcov:clauseNumber "5-2-esoteric-node-sets" ;
+    ebcov:clauseNumber "6-references" ;
+    ebcov:clauseNumber "ref-XPath" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The leaf addresses no term, and no class declared in https://hiltonroscoe.com/ns/gufo/c14n# or in https://hiltonroscoe.com/ns/gufo/c14n#canonicalization carries the clause number, so the closure document is not chosen. The procedure stops before a carrier is taken from either document. The two dated headings name the recommendations. The abstracts name the two methods already classified where those events are declared. The status sections and the contents lists name no event. Clause 1.1 adopts the RFC 2119 words and defines a document subset, a canonical form, and a node-set; the node-set class is not declared in either document. Clause 1.2 names signature and encryption applications, which are citations. Clause 1.3 describes lost base URIs, notations, and attribute types, and it recommends that an application convert relative URIs before signing; the edition does not choose that application after-state, and the exclusive limitation is the exclusive event already classified. DefaultExpression is section 2.2. It orders namespace and attribute nodes that are present together, which is a shape and not a phase, and the UCS comparison is not taken from a chosen document. The section 3 examples, including the character-reference example and the attribute-escape example, illustrate the rejected character procedure and the comment exclusion. Clause 3.7 illustrates the orphan and apex roles. Clause 4.2 repeats that character-model normalization is out of the method and that the input stage uses Normalization Form C. Clause 4.3 repeats the whitespace rule. Clauses 4.5 and 4.8 repeat the document-order shape. Clauses 4.6 and 4.7 repeat the namespace-omission and default-propagation parts of the character procedure. The bibliographies name other documents. Canonical XML 2.0 is a citation and is not a leaf of these pins. The appendix table illustrates the URI join, which is not imported. The exclusive examples and the re-enveloping discussion illustrate the exclusive event. The constrained implementation is non-normative advice and names no second event. Clause 4 restates the inclusive prefix parameter on a schema and two transform identifiers; the parameter is classified where the exclusive event is declared, and the schema is not an event. Clause 5.1 says this specification does not define removal, insertion, or fixup of a node-set in a target context. Clause 5.2 cautions that a single attribute node does not carry its namespace declaration. The acknowledgements name no class."@en ;
+    rdfs:label "unaddressed Event-B coverage"@en .
