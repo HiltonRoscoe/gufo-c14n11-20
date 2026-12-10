@@ -1,0 +1,13 @@
+context CommentExclusion /* Shallow context for the required comment-free canonical form. Phase is machine state and is not a gUFO class. The with-comments character template is not a formula of this context. The canonicalization module does not import this file. */
+
+sets
+  Phase /* Whether the required form has excluded comments. */
+
+constants
+  ready
+  omitted
+
+axioms
+  @phases partition(Phase,{ready},{omitted}) /* Comments are still eligible, or the required form has excluded them. */
+
+end

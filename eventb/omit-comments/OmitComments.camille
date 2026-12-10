@@ -1,0 +1,27 @@
+machine OmitComments /* The required canonical form excludes comments. exclude runs only when the comment parameter is false, and its after-state is that no comment text is written. */
+
+sees CommentExclusion
+
+variables
+  phase /* Whether comment text has been excluded. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  end
+
+  event exclude /* Clauses 2.1 and 2.3. A comment node contributes nothing when comments are off. */
+  any comments
+  where
+  @grd_phase phase=ready
+  @grd_bool comments∈BOOL
+  @grd_comments comments=FALSE
+  then
+  @act_phase phase ≔ omitted
+  end
+
+end
